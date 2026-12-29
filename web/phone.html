@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>Grit · Phone remote</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="phone.css">
+<script src="controls.js" defer></script><script src="phone.js" defer></script></head>
+<body><header><div class="line"><div class="brand"><img src="logo.svg" width="30" height="30" alt="">GRIT <small>REMOTE</small></div><b class="badge" id="connection">CONNECTING</b></div>
+<nav><button data-tab="optic" class="on">Optics</button><button data-tab="camera">Camera</button><button data-tab="settings">Profile</button></nav>
+</header><main><p id="message" role="status">Connecting to Lite…</p>
+<section id="optic"></section>
+<section id="camera" hidden><div class="pane"><h2>Camera lift</h2>
+<div class="knob"><label for="height">Lift</label><output id="cm" for="height"></output><input id="height" type="range" min="0" max="15" disabled></div>
+<label class="assist"><input type="checkbox" id="guard" disabled>Reduce lift when aiming or crouching</label>
+<p id="cameraNote"></p></div></section>
+<section id="settings" hidden><div class="pane"><h2>Launch settings</h2><p>Change these on the PC before starting the game. Unsaved desktop edits are private to the PC.</p><dl id="values"></dl></div></section>
+</main><footer><span id="saved">Read only</span><button id="restore" disabled>Restore</button></footer></body></html>

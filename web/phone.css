@@ -1,0 +1,27 @@
+:root{color-scheme:dark;--hot:#ff8259;--muted:#a9b0ba;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101215;color:#f1f3f5}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:620px}
+header,footer{background:#16191dfc;z-index:4;padding:12px 18px;position:sticky;top:0}
+header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:0;border-bottom:1px solid #34383f}
+.line,.brand,.assist,nav,.quickset,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:750;letter-spacing:1.6px}.brand small{font-size:10px;color:var(--muted)}
+nav{margin-top:7px}.badge{font-size:11px;font-weight:650;letter-spacing:.8px;color:var(--muted)}
+.online,#connection.ok{color:#85dfbd}button,input{font:inherit;touch-action:manipulation;accent-color:var(--hot)}
+button{min-height:44px;background:transparent;color:inherit;border:0;font-size:14px;font-weight:600;cursor:pointer}
+button:disabled,input:disabled{opacity:.52}nav button{flex:1;color:#a6afbb;border-bottom:2px solid transparent}
+nav .on{color:white;border-color:var(--hot)}
+main{padding:9px 13px 15px;min-height:calc(100dvh - 178px)}
+.pane{padding:16px;border:1px solid #30353d;background:#1c1f24;border-radius:14px;margin:12px 0}
+h2{font-size:17px;margin:0}p,#eventStatus{font-size:13px;color:var(--muted);margin:7px 0}
+#message{margin:10px 5px 15px}#eventStatus{font-size:12px;color:#edb19b}
+.quickset{margin:12px 0;gap:5px}.quickset button{flex:1;line-height:1.15;background:#282c32;border-radius:8px;font-size:12px;padding:8px 3px;border:1px solid #3c4249}
+.quickset .on{border-color:var(--hot);color:#ffc3aa;background:#44271f}
+.assist{justify-content:flex-start;min-height:44px;line-height:1.2;font-size:14px}
+.assist input{width:20px;height:20px;margin:0;flex-shrink:0}
+.knob{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:12px;font-size:14px}
+output,dd{font-variant-numeric:tabular-nums;color:#ffc1a8}
+input[type=range]{grid-column:1/3;margin:0;width:100%;height:44px}
+.text{color:var(--hot);white-space:nowrap;font-size:13px}
+footer{top:auto;bottom:0;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid #353942;font-size:12px;color:var(--muted)}
+footer button{padding:0 20px;background:#ff7849;border-radius:9px;color:#1c1513}
+dl{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:10px;margin-bottom:0}dd{margin:0;text-align:right}

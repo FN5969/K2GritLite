@@ -1,0 +1,489 @@
+{
+  "controls": {
+    "length": [
+      25,
+      100,
+      250
+    ],
+    "weight": [
+      0,
+      100,
+      200
+    ],
+    "threshold": [
+      0,
+      0,
+      100
+    ],
+    "grain": [
+      0,
+      100,
+      250
+    ],
+    "bloom": [
+      0,
+      100,
+      200
+    ],
+    "lens": [
+      0,
+      100,
+      200
+    ],
+    "dust": [
+      0,
+      0,
+      100
+    ],
+    "film_amount": [
+      0,
+      0,
+      120
+    ],
+    "film_size": [
+      50,
+      100,
+      300
+    ],
+    "film_light": [
+      0,
+      70,
+      100
+    ],
+    "film_rate": [
+      0,
+      24,
+      120
+    ],
+    "compensation": [
+      0,
+      0,
+      100
+    ],
+    "angle": [
+      45,
+      180,
+      360
+    ],
+    "optics": [
+      0,
+      0,
+      1
+    ],
+    "ads": [
+      0,
+      0,
+      1
+    ],
+    "reload": [
+      0,
+      0,
+      1
+    ],
+    "swap": [
+      0,
+      0,
+      1
+    ],
+    "sprint": [
+      0,
+      0,
+      1
+    ],
+    "impact": [
+      0,
+      0,
+      1
+    ],
+    "breath": [
+      0,
+      0,
+      1
+    ],
+    "flip": [
+      0,
+      0,
+      1
+    ],
+    "order": [
+      0,
+      0,
+      2
+    ],
+    "smooth": [
+      0,
+      1,
+      1
+    ],
+    "ads_radius": [
+      0,
+      145,
+      300
+    ],
+    "near_gain": [
+      0,
+      150,
+      300
+    ],
+    "ads_mix": [
+      0,
+      100,
+      100
+    ],
+    "background": [
+      0,
+      65,
+      100
+    ],
+    "peripheral": [
+      0,
+      45,
+      100
+    ],
+    "shock": [
+      0,
+      55,
+      100
+    ],
+    "cutoff": [
+      0,
+      50,
+      100
+    ],
+    "enter": [
+      0,
+      150,
+      600
+    ],
+    "leave": [
+      0,
+      250,
+      900
+    ],
+    "duration": [
+      300,
+      1900,
+      4000
+    ],
+    "aim_time": [
+      0,
+      120,
+      600
+    ],
+    "zoom": [
+      0,
+      45,
+      150
+    ],
+    "swap_time": [
+      100,
+      430,
+      1200
+    ]
+  },
+  "options": {
+    "post_resolution": [
+      0,
+      720,
+      1080,
+      1440,
+      2160
+    ],
+    "fps": [
+      30,
+      45,
+      60,
+      75,
+      90,
+      120,
+      0,
+      -1,
+      -2
+    ],
+    "msaa": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "saturation": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145,
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195,
+      200
+    ],
+    "depth_of_field": [
+      0,
+      1
+    ],
+    "color_grading": [
+      0,
+      1
+    ],
+    "vignette": [
+      0,
+      1
+    ],
+    "cut_fps": [
+      1,
+      30
+    ]
+  },
+  "presets": {
+    "base": {
+      "length": 100,
+      "weight": 100,
+      "threshold": 0,
+      "grain": 100,
+      "bloom": 100,
+      "lens": 100,
+      "dust": 0,
+      "film_amount": 0,
+      "film_size": 100,
+      "film_light": 70,
+      "film_rate": 24,
+      "compensation": 0,
+      "angle": 180,
+      "optics": 0,
+      "ads": 0,
+      "reload": 0,
+      "swap": 0,
+      "sprint": 0,
+      "impact": 0,
+      "breath": 0,
+      "flip": 0,
+      "order": 0,
+      "smooth": 1,
+      "ads_radius": 145,
+      "near_gain": 150,
+      "ads_mix": 100,
+      "background": 65,
+      "peripheral": 45,
+      "shock": 55,
+      "cutoff": 50,
+      "enter": 150,
+      "leave": 250,
+      "duration": 1900,
+      "aim_time": 120,
+      "zoom": 45,
+      "swap_time": 430,
+      "post_resolution": null,
+      "fps": null,
+      "msaa": null,
+      "saturation": null,
+      "depth_of_field": null,
+      "color_grading": null,
+      "vignette": null,
+      "cut_fps": null
+    },
+    "grit": {
+      "length": 145,
+      "weight": 112,
+      "threshold": 0,
+      "grain": 100,
+      "bloom": 110,
+      "lens": 105,
+      "dust": 20,
+      "film_amount": 35,
+      "film_size": 115,
+      "film_light": 70,
+      "film_rate": 24,
+      "compensation": 100,
+      "angle": 180,
+      "optics": 0,
+      "ads": 0,
+      "reload": 0,
+      "swap": 0,
+      "sprint": 0,
+      "impact": 0,
+      "breath": 0,
+      "flip": 0,
+      "order": 0,
+      "smooth": 1,
+      "ads_radius": 145,
+      "near_gain": 150,
+      "ads_mix": 100,
+      "background": 65,
+      "peripheral": 45,
+      "shock": 55,
+      "cutoff": 50,
+      "enter": 150,
+      "leave": 250,
+      "duration": 1900,
+      "aim_time": 120,
+      "zoom": 45,
+      "swap_time": 430,
+      "post_resolution": 0,
+      "fps": null,
+      "msaa": 0,
+      "saturation": 100,
+      "depth_of_field": 1,
+      "color_grading": 1,
+      "vignette": 1,
+      "cut_fps": null
+    },
+    "cinema": {
+      "length": 175,
+      "weight": 126,
+      "threshold": 0,
+      "grain": 115,
+      "bloom": 128,
+      "lens": 122,
+      "dust": 42,
+      "film_amount": 52,
+      "film_size": 140,
+      "film_light": 70,
+      "film_rate": 24,
+      "compensation": 100,
+      "angle": 180,
+      "optics": 0,
+      "ads": 0,
+      "reload": 0,
+      "swap": 0,
+      "sprint": 0,
+      "impact": 0,
+      "breath": 0,
+      "flip": 0,
+      "order": 0,
+      "smooth": 1,
+      "ads_radius": 145,
+      "near_gain": 150,
+      "ads_mix": 100,
+      "background": 65,
+      "peripheral": 45,
+      "shock": 55,
+      "cutoff": 50,
+      "enter": 150,
+      "leave": 250,
+      "duration": 1900,
+      "aim_time": 120,
+      "zoom": 45,
+      "swap_time": 430,
+      "post_resolution": 0,
+      "fps": null,
+      "msaa": 0,
+      "saturation": 90,
+      "depth_of_field": 1,
+      "color_grading": 1,
+      "vignette": 1,
+      "cut_fps": 30
+    },
+    "clean": {
+      "length": 115,
+      "weight": 92,
+      "threshold": 35,
+      "grain": 70,
+      "bloom": 88,
+      "lens": 75,
+      "dust": 0,
+      "film_amount": 0,
+      "film_size": 100,
+      "film_light": 70,
+      "film_rate": 24,
+      "compensation": 100,
+      "angle": 180,
+      "optics": 0,
+      "ads": 0,
+      "reload": 0,
+      "swap": 0,
+      "sprint": 0,
+      "impact": 0,
+      "breath": 0,
+      "flip": 0,
+      "order": 0,
+      "smooth": 1,
+      "ads_radius": 145,
+      "near_gain": 150,
+      "ads_mix": 100,
+      "background": 65,
+      "peripheral": 45,
+      "shock": 55,
+      "cutoff": 50,
+      "enter": 150,
+      "leave": 250,
+      "duration": 1900,
+      "aim_time": 120,
+      "zoom": 45,
+      "swap_time": 430,
+      "post_resolution": 1080,
+      "fps": null,
+      "msaa": null,
+      "saturation": 100,
+      "depth_of_field": 0,
+      "color_grading": null,
+      "vignette": null,
+      "cut_fps": null
+    }
+  },
+  "optics": [
+    "optics",
+    "ads",
+    "reload",
+    "swap",
+    "sprint",
+    "impact",
+    "breath",
+    "flip",
+    "order",
+    "smooth",
+    "ads_radius",
+    "near_gain",
+    "ads_mix",
+    "background",
+    "peripheral",
+    "shock",
+    "cutoff",
+    "enter",
+    "leave",
+    "duration",
+    "aim_time",
+    "zoom",
+    "swap_time"
+  ],
+  "actions": [
+    "ads",
+    "reload",
+    "swap",
+    "sprint",
+    "impact",
+    "breath"
+  ]
+}

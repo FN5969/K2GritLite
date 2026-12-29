@@ -1,0 +1,11 @@
+/K2Grit.exe
+*.zip
+*.lib
+*.log
+*.bak
+*.test.exe
+__pycache__/
+data.inc
+k2xpc_game.dll
+K2XPC.exe
+userdata/
