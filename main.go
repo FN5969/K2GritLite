@@ -56,11 +56,15 @@ func run() error {
 		return existing(sessionURL, quick)
 	}
 	os.Remove(sessionURL)
-	gamePath := filepath.Join(dir, "game17.txt")
+	gamePath := filepath.Join(dir, "game18.txt")
 	raw, _ := os.ReadFile(gamePath)
 	game := string(raw)
 	if !filepath.IsAbs(game) {
-		game = previousGame(dir)
+		raw, _ = os.ReadFile(filepath.Join(dir, "game17.txt"))
+		game = string(raw)
+		if !filepath.IsAbs(game) {
+			game = previousGame(dir)
+		}
 	}
 	if game == "" {
 		exe, _ := os.Executable()

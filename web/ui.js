@@ -275,7 +275,7 @@ $('saveAs').onclick=async()=>{
 $('remove').onclick=async()=>{if(await ask('Delete “'+named+'”?','Your current settings will stay saved. Undo restores the named profile.','Delete'))job('delete',{name:named})};
 $('save').onclick=async()=>{if(named&&!equal(s.saved[named],p)&&!await ask('Update profile?','Update “'+named+'” with these values?','Update'))return;job('save',{name:named})};
 $('play').onclick=()=>{if(!s.ready){page('build');job(!s.game||!s.ver||s.ver==='Unknown'?'choose':'check');return}job('play')};
-$('reset').onclick=async()=>{if(await ask('Reset settings?','Restore the Grit preset, zero lift and clear named profiles in 1.7. Undo is available. Previous versions are untouched.','Reset'))job('reset',{consent:'reset'})};
+$('reset').onclick=async()=>{if(await ask('Reset settings?','Restore the Grit preset, zero lift and clear named profiles in 1.8. Undo is available. Previous versions are untouched.','Reset'))job('reset',{consent:'reset'})};
 async function boot(){
  try{
   const d=await call('init');profiles=d.presets;create();accept(d,true);if(!d.ready)page('build');

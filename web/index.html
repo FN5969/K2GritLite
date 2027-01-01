@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
 <meta name="color-scheme" content="dark"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>K2 Grit Lite 1.7</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<title>K2 Grit Lite 1.8</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
 <script src="scene.js" defer></script><script src="controls.js" defer></script><script src="ui.js" defer></script></head>
 <body>
-<header><div class="wrap head"><div class="brand"><img src="logo.svg" alt="" width="34"><b>GRIT</b> <span>LITE 1.7</span></div>
+<header><div class="wrap head"><div class="brand"><img src="logo.svg" alt="" width="34"><b>GRIT</b> <span>LITE 1.8</span></div>
 <nav><button class="on" id="effectsTab">Effects</button><button id="opticTab">Optics</button><button id="filmTab">Grain & FPS</button><button id="camTab">Camera<em id="camTag" hidden></em></button><button id="phoneTab">Phone<i id="phoneDot"></i></button><button id="buildTab">Status<i id="dot"></i></button></nav>
 <button id="choose" title="Choose K2XPC.exe" class="location idle"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v11z M3 11h18"/></svg><span id="loc">K2XPC</span><em id="ver">—</em></button></div></header>
 <main class="wrap">
@@ -87,18 +87,18 @@
 </div>
 <div class="pane"><h2>First launch</h2>
 <p>Camera lift and automatic optics use your existing K2XPC game code. The optional camera adapter is included in K2Grit.exe and loads for this session only.</p>
-<p>Start with a nonzero lift or an automatic effect to adjust height in the game. With both off, Lite skips the camera adapter.</p>
+<p>Start with a nonzero lift or an automatic effect to adjust height in the game. With both off, Lite forwards camera calls unchanged. On K2XPC 1.3.x the adapter also guards offline-only effects.</p>
 </div></div></div>
 </section>
 <section id="build" hidden><div class="topline"><h1>Launch checks</h1><button id="check" class="tint idle">Check again</button></div>
 <div class="columns builder"><div>
 <div class="pane"><h2>Game & effects</h2>
-<div class="req"><i id="gameStatus"></i><div><b>K2XPC 1.1.0 / 1.1.2 / 1.1.3 · Windows x64</b><p id="gamePath"></p></div><button id="gameSelect" class="tint idle">Browse</button></div>
+<div class="req"><i id="gameStatus"></i><div><b>K2XPC 1.3.0 / 1.3.1 · legacy 1.1.x · Windows x64</b><p id="gamePath"></p></div><button id="gameSelect" class="tint idle">Browse</button></div>
 <div class="req"><i id="layerStatus"></i><div><b>Vulkan layer</b><p id="layerInfo"></p></div></div>
 <div class="req"><i id="fxStatus"></i><div><b>Shader status</b><p id="fxInfo"></p></div></div>
 </div>
 <div class="pane"><h2>Returning to the original game</h2><p>Close the game to restore temporary settings in userdata\port_settings.txt. Use Original or launch K2XPC.exe directly. If Lite was interrupted, reopen it first to finish recovery.</p>
-<p>Shaders only leaves the game settings file untouched. Enable the matching effects in K2XPC.</p></div>
+<p>Shaders only leaves the game settings file untouched. Enable the matching effects in K2XPC. For 1.3.x, build game code once in the original launcher and turn off ONLINE. Use Original for online play.</p></div>
 </div><div>
 <div class="pane"><div class="line"><h2>Session log</h2><button id="log" class="text">Open log</button></div><pre id="logs"></pre></div>
 <div class="pane"><h2>Profiles & history</h2><p>Play saves the current profile. Use K2Grit.exe --play for quick launches. Undo and Redo cover the last 20 saved states, including camera settings and named profiles.</p>

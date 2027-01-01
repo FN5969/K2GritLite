@@ -18,7 +18,7 @@ import (
 	"unicode/utf8"
 )
 
-//go:embed schema.json web/* payload/K2Grit.json payload/K2GritLayer.dll payload/K2GritCamera.dll
+//go:embed schema.json web/* payload/K2Grit.json payload/K2GritLayer.dll payload/K2GritCamera.dll native/callbacks.inc native/callbacks_v4.inc
 var files embed.FS
 
 type Profile map[string]any
@@ -173,10 +173,10 @@ func (st State) clone() State {
 func last20(a []State) []State { return a[max(0, len(a)-20):] }
 func loadBook(dir string) (Book, error) {
 	start := Book{State: defaults()}
-	for _, name := range []string{"profile17", "profile16", "profile15", "profile14", "profile13", "profile"} {
+	for _, name := range []string{"profile18", "profile17", "profile16", "profile15", "profile14", "profile13", "profile"} {
 		var b Book
 		b.Guard = true
-		if name != "profile17" {
+		if name != "profile17" && name != "profile18" {
 			for _, cam := range []string{"camera15.json", "camera.json"} {
 				var c struct {
 					Height int
@@ -200,7 +200,7 @@ func loadBook(dir string) (Book, error) {
 		b.Undo, b.Redo = last20(b.Undo), last20(b.Redo)
 		for _, states := range [][]State{{b.State}, b.Undo, b.Redo} {
 			for i := range states {
-				if e := states[i].validate(name != "profile17"); e != nil {
+				if e := states[i].validate(name != "profile17" && name != "profile18"); e != nil {
 					return start, e
 				}
 			}
@@ -214,7 +214,7 @@ func loadBook(dir string) (Book, error) {
 }
 func (s *Studio) store(b Book) error {
 	b.Undo, b.Redo = last20(b.Undo), last20(b.Redo)
-	if e := writeJSON(filepath.Join(s.dir, "profile17.json"), b); e != nil {
+	if e := writeJSON(filepath.Join(s.dir, "profile18.json"), b); e != nil {
 		return e
 	}
 	s.book = b

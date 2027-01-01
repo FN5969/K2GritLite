@@ -1,6 +1,6 @@
 # K2 Grit Lite
 
-**1.7.0 · Windows 10 and 11 x64 · K2XPC 1.1.0, 1.1.2 and 1.1.3**
+**1.8.0 · Windows 10 and 11 x64 · K2XPC 1.3.0 and 1.3.1 (legacy 1.1.0, 1.1.2, 1.1.3)**
 
 K2 Grit Lite is an independent, unofficial experimental visual tuning utility for [K2XPC](https://github.com/dodoflump/K2XPC). Adjust motion blur, grain, lighting and camera height. Tune aiming blur with your phone while the game stays on screen.
 
@@ -16,13 +16,13 @@ The player download contains **one file, K2Grit.exe**. It runs offline. No Pytho
 
 ## Start playing
 
-1. Make sure a supported **K2XPC** release already runs with your own game files. Complete its initial game setup first. Lite uses that installation and its existing Vulkan driver.
-2. Close the game and any older Lite panel. Extract **K2GritLite-1.7.0-Win64.zip** to any local folder. Double-click **K2Grit.exe** as a normal user.
+1. Make sure a supported **K2XPC** release already runs with your own game files. Complete its initial game setup first. **With 1.3.x, update K2XPC and run BUILD GAME CODE in the original launcher once before using Lite.** Turn off ONLINE for modded sessions; use Original for online play. Lite uses that installation and its existing Vulkan driver.
+2. Close the game and any older Lite panel. Extract **K2GritLite-1.8.0-Win64.zip** to any local folder. Double-click **K2Grit.exe** as a normal user.
 3. If prompted, use **Status → Browse** to select **K2XPC.exe**. Lite also looks beside its own executable and remembers the last selection.
 4. Choose a preset and press **Play**. For adjustable aiming blur, enable optics and aiming blur in **Optics**, then try **ADS blur radius** at 145%. New installations start with automatic effects disabled.
 5. The next time you play, launch the panel again or use a Windows shortcut to `K2Grit.exe --play` for your saved profile. Add `--choose` instead to open the game picker on startup.
 
-Use **Original** to play without Lite effects. If something looks wrong, set the camera to 0 cm and turn off automatic optics. This skips the experimental camera adapter.
+Use **Original** to play without Lite effects. If something looks wrong, set the camera to 0 cm and turn off automatic optics. This forwards the original camera calls unchanged. On 1.3.x the adapter remains present to guard offline-only effects.
 
 ## What changes during play
 
@@ -58,23 +58,23 @@ The retired Focus controls are ignored during import. Native depth strength stay
 
 Reload and weapon changes use a depth mask. A white weapon on a black background is the intended mask preview. Nearby walls may be included. Adjust the depth threshold or invert the mask as needed. Reload detection uses input and magazine changes. Interrupted reloads and individual shells may be misidentified. Impact blur uses a sudden health loss of at least 15% of maximum health.
 
-With a nonzero lift or automatic effects enabled, Lite uses the K2XPC game module interface to call the player's existing game code through an included adapter. This does not rebuild or replace the original game module. Test camera height and automatic effects on your own setup before relying on them.
+With a nonzero lift or automatic effects enabled, Lite uses the K2XPC game module interface to call the player's existing game code through an included adapter. This does not rebuild or replace the original game module. Test camera height and automatic effects on your own setup before relying on them. 1.3.x uses runtime link version 4; the adapter forwards all 79 callbacks, including 26 added since 1.1.3. With camera and automatic optics off, all callbacks are forwarded unchanged. Lite declines modded 1.3.x sessions when online play is selected; use Original or K2XPC.exe directly for online play.
 
 ## Undo, recovery and removal
 
 - **Discard edits** reloads your last saved settings. **Save** and **Play** store the current profile. **Undo** and **Redo** cover the last 20 saved states, including camera settings, named profiles, deletions and reset.
-- Lite reads previous profiles, including 1.6, and saves its own settings in `%LOCALAPPDATA%\K2GritLite\profile17.json`. Older profiles stay in place. The history supports up to 24 named profiles per state.
-- During a launch, Lite unpacks the embedded Vulkan layer and, if needed, the camera adapter into a private temporary folder under the Lite data directory. Windows loads them from there. They are removed at the end of a normal session. There is no global Vulkan installation.
+- Lite reads previous profiles, including 1.6 and 1.7 (with its saved history), and saves its own settings in `%LOCALAPPDATA%\K2GritLite\profile18.json`. Older profiles stay in place. The history supports up to 24 named profiles per state.
+- During a launch, Lite unpacks the embedded Vulkan layer and, the game-module adapter when required into a private temporary folder under the Lite data directory. Windows loads them from there. They are removed at the end of a normal session. There is no global Vulkan installation.
 - In normal mode Lite backs up `userdata\port_settings.txt` before applying session overrides. On exit it restores its changes while retaining separate edits made by the game. With **Shaders only**, Lite skips those writes. Profile preferences still save locally.
 - If interrupted, close the game and reopen Lite with the same game folder. **Status → Check again** retries recovery. Keep the recovery journal and backup until recovery succeeds. After recovery, it is safe to remove leftover `run-` folders with Lite and the game closed.
 - Lite stays running during play for live changes and rollback. A quick launch exits when the game closes. With the game and dashboard closed, the local helper exits after up to 100 seconds. No startup task is installed.
-- To remove Lite, finish recovery, close the dashboard and delete **K2Grit.exe**. You can also remove `profile17.json`, `game17.txt` and `studio17.log` from the data directory. Keep shared backups and older profiles if you use other versions.
+- To remove Lite, finish recovery, close the dashboard and delete **K2Grit.exe**. You can also remove `profile18.json`, `game18.txt` and `studio18.log` from the data directory. Keep shared backups and older profiles if you use other versions.
 
 ## Development
 
 See [build and test instructions](BUILD.md), [release notes](CHANGELOG.md) and [third-party notices](web/notices.txt). The GitHub workflow builds a single Windows executable and runs platform tests. It does not publish releases.
 
-The repository contains no game data, K2XPC executable or player-generated code. The dashboard screenshot illustrates the interface using a simulated session. Actual gameplay, driver compatibility, camera alignment and physical phone connectivity still need testing on Windows.
+The repository contains no game data, K2XPC executable or player-generated code. The dashboard screenshot illustrates the interface using a simulated session. The 1.3.0 and 1.3.1 Win64 executables have the same four original shader blocks as 1.1.2, verified byte-for-byte; the Vulkan layer is unchanged. The runtime adapter was rebuilt for ABI 4. Actual gameplay, driver compatibility, camera alignment and physical phone connectivity still need testing on Windows. See [compatibility notes](docs/compatibility-1.8.md).
 
 
 ## Acknowledgements

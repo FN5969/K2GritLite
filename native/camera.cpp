@@ -1,4 +1,4 @@
-// Optional first-person controls for the K2XPC 1.1.0, 1.1.2 and 1.1.3 game module interface.
+// Optional first-person controls for the K2XPC 1.1.x and 1.3.x game module interface.
 // No physics, input, weapon, health, save or projectile field is written.
 #ifndef GRIT_TEST
 #include "adapter.h"

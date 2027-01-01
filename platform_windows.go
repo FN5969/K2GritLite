@@ -17,7 +17,7 @@ import (
 )
 
 func wide(v string) *uint16   { p, _ := windows.UTF16PtrFromString(v); return p }
-func alert(v string)          { windows.MessageBox(0, wide(v), wide("K2 Grit Lite 1.7"), 0x10010) }
+func alert(v string)          { windows.MessageBox(0, wide(v), wide("K2 Grit Lite 1.8"), 0x10010) }
 func openFile(v string) error { return windows.ShellExecute(0, wide("open"), wide(v), nil, nil, 1) }
 func browser(url string) error {
 	for _, base := range []string{"ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"} {

@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.8.0 · Experimental Preview
+
+- Recognizes official Windows x64 K2XPC 1.3.0 and 1.3.1. The four post-processing, HD, saturation and HDR shader blocks are unchanged; the existing Vulkan layer is retained.
+- Rebuilt the camera/game-module adapter for runtime-link ABI 4 and 79 callbacks. Old ABI 2 builds remain supported. An older game DLL is rejected with instructions to build game code in the original launcher.
+- Offline visual-effects sessions only on 1.3.x. Turn off ONLINE in the original launcher; Original remains available for unmodified play. No online setting is rewritten.
+- Retains all 1.7 effects, phone controls, settings recovery and single-file packaging. Imports 1.7 profile/history into a separate profile18 file.
+- Existing native graphics settings added by K2XPC are preserved (not overridden by Lite).
+
+### Verification
+
+Verified official Win64 executable SHA-256, all four shader fingerprints, exported host helpers, complete adapter callback set, profile migration, offline guard and settings rollback. Synthetic host and Go tests passed; the Windows build is cross-compiled. Actual gameplay on Windows with a player-generated 1.3.x module remains to be tested.
+
 ## 1.7.0
 
 - Single-file Windows 10 and 11 x64 distribution with a native Go launcher. The runtime has no Python dependency.

@@ -23,5 +23,5 @@ jobs:
       - run: .\build.cmd
       - uses: actions/upload-artifact@v4
         with:
-          name: K2GritLite-1.7.0-Win64
+          name: K2GritLite-1.8.0-Win64
           path: K2Grit.exe

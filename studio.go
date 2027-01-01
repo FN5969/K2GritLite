@@ -28,7 +28,7 @@ func (s *Studio) log(v string) {
 	if len(s.logs) > 36 {
 		s.logs = s.logs[len(s.logs)-36:]
 	}
-	f, err := os.OpenFile(filepath.Join(s.dir, "studio17.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0600)
+	f, err := os.OpenFile(filepath.Join(s.dir, "studio18.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0600)
 	if err == nil {
 		f.WriteString(line + "\r\n")
 		f.Close()
@@ -86,7 +86,7 @@ func (s *Studio) selectGame(game string) error {
 			return e
 		}
 	}
-	if err := atomicFile(filepath.Join(s.dir, "game17.txt"), []byte(game)); err != nil {
+	if err := atomicFile(filepath.Join(s.dir, "game18.txt"), []byte(game)); err != nil {
 		return err
 	}
 	s.game = game
@@ -106,7 +106,7 @@ func (s *Studio) action(action string, r Request) error {
 	case "live":
 		return s.live(r, true)
 	case "log":
-		return openFile(filepath.Join(s.dir, "studio17.log"))
+		return openFile(filepath.Join(s.dir, "studio18.log"))
 	}
 	if s.running {
 		return errors.New("Please wait for the game to close.")
@@ -153,7 +153,7 @@ func (s *Studio) action(action string, r Request) error {
 	return errors.New("Unknown action.")
 }
 func newStudio(dir, game string) *Studio {
-	log := filepath.Join(dir, "studio17.log")
+	log := filepath.Join(dir, "studio18.log")
 	if f, e := os.Stat(log); e == nil && f.Size() > 512*1024 {
 		os.Rename(log, log+".old")
 	}
@@ -162,7 +162,7 @@ func newStudio(dir, game string) *Studio {
 	if err != nil {
 		s.log("Could not import profile. " + err.Error())
 		// Keep bad input for inspection instead of replacing it on first Save.
-		p := filepath.Join(dir, "profile17.json")
+		p := filepath.Join(dir, "profile18.json")
 		if data, e := os.ReadFile(p); e == nil {
 			atomicFile(p+".invalid-"+token(), data)
 		}

@@ -21,6 +21,8 @@ var known = map[string]string{
 	"20907a681be662c325c39458880493a184bc725c0c4103e475ea048f0f07a04f": "1.1.0",
 	"687147d38f4288238fb4464ed3b69045c02ca7c9ab7e1c129f872f7a5e796c4d": "1.1.2",
 	"f24cdf62c84fbc3827714d89ab7eeebd86d2aa0cad51db55688e657ff0737508": "1.1.3",
+	"1e62308979699cadb56e73f11695167fb2f7d279d48cd50bf8129e58a5caff79": "1.3.0",
+	"f988cc7418d2dc3e31e62529c181e43bc33722a458eff3ef77f39cf581e86f59": "1.3.1",
 }
 
 func win64(path string) bool {
@@ -47,10 +49,18 @@ func version(game string) (string, error) {
 	}
 	v := known[fmt.Sprintf("%x", h.Sum(nil))]
 	if v == "" {
-		return "Unknown", errors.New("Select the original Windows x64 K2XPC.exe from 1.1.0, 1.1.2 or 1.1.3.")
+		return "Unknown", errors.New("Select the original Windows x64 K2XPC.exe from 1.1.0, 1.1.2, 1.1.3, 1.3.0 or 1.3.1.")
 	}
 	if !win64(sourceModule(game)) {
 		return v, errors.New("Start K2XPC once to finish setting up the game. Then choose Check again.")
+	}
+	if link4(v) {
+		if e := verifyModule(sourceModule(game), true); e != nil {
+			return v, errors.New("The game module is from an older or incomplete build. Open K2XPC, press BUILD GAME CODE, finish setup, then Check again.")
+		}
+		if e := offlineCheck(game); e != nil {
+			return v, e
+		}
 	}
 	return v, nil
 }
@@ -153,8 +163,11 @@ func (s *Studio) refresh() error {
 func (s *Studio) prepare(t Session) ([]string, error) {
 	p := s.work.Current
 	useCam := s.work.Height > 0 || p.dynamic()
+	// ABI 4 always loads the forwarding adapter for the offline guard.
+	// The four optional camera callbacks remain pure forwarding when off.
+	useAdapter := useCam || link4(s.ver)
 	var err error
-	s.runDir, err = extract(s.dir, useCam)
+	s.runDir, err = extract(s.dir, useAdapter)
 	if err != nil {
 		return nil, err
 	}
@@ -172,7 +185,10 @@ func (s *Studio) prepare(t Session) ([]string, error) {
 		if err != nil {
 			return nil, err
 		}
-		env = append(env, "KZ_GAME_MODULE="+filepath.Join(s.runDir, "k2xpc_game.dll"), "K2G_SOURCE="+sourceModule(s.game), "K2G_CAMERA="+s.camera.name)
+		env = append(env, "K2G_CAMERA="+s.camera.name)
+	}
+	if useAdapter {
+		env = append(env, "KZ_GAME_MODULE="+filepath.Join(s.runDir, "k2xpc_game.dll"), "K2G_SOURCE="+sourceModule(s.game))
 	}
 	s.syncControls(0)
 	env = append(env, "K2G_STATUS="+events, "K2G_FOCUS="+s.focus.name, "K2G_DOF_MIX=100", "K2G_DOF_AIM=0", "K2G_DOF_EDGE=0")
@@ -265,6 +281,9 @@ func (s *Studio) start(mod bool) error {
 		}
 		if v, e := version(s.game); e != nil || v != s.ver {
 			s.ready = false
+			if e != nil {
+				return e
+			}
 			return errors.New("The game has changed. Select Check again.")
 		}
 		env, err = s.prepare(t)
