@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.8.1 · Experimental Preview
+
+- Adds the official K2XPC 1.3.2 Win64 build. New SDR/HDR shader variants preserve the release’s gamma correction, signed alpha and HDR highlight behavior.
+- Rebuilt the Vulkan layer with two new fingerprinted display shaders. All six legacy patched module fingerprints are unchanged; the ABI 4 camera adapter is reused unchanged.
+- Keeps the 1.8 profile, rollback, offline guard, camera and live controls.
+- Validated all 16 official/patched shader modules, runtime reconstruction across all eight variants, and 36 software-Vulkan comparisons with non-neutral gamma. Synthetic tests confirmed active grain and no double grain on precomposited HDR pages. Real Windows gameplay is still pending.
+
 ## 1.8.0 · Experimental Preview
 
 - Recognizes official Windows x64 K2XPC 1.3.0 and 1.3.1. The four post-processing, HD, saturation and HDR shader blocks are unchanged; the existing Vulkan layer is retained.

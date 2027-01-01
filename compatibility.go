@@ -13,7 +13,7 @@ import (
 	"strings"
 )
 
-func link4(v string) bool { return v == "1.3.0" || v == "1.3.1" }
+func link4(v string) bool { return v == "1.3.0" || v == "1.3.1" || v == "1.3.2" }
 
 // The launcher stores online 1 in k2xpc.cfg. Never switch that setting
 // on the player's behalf. The ABI-4 adapter repeats the check at game attach,

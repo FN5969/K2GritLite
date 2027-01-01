@@ -111,7 +111,8 @@ typedef struct {
 #define VARIANT(id,f,what) {id##_data,id##_spec,id##_count,id##_target,COUNT(id##_data),id##_hash,id##_result,f,what}
 static const Variant variants[]={
     VARIANT(post,0,"standard\n"), VARIANT(post_hd,0,"hd\n"), VARIANT(newhd,0,"hd\n"),
-    VARIANT(film,1,"film\n"), VARIANT(newfilm,1,"film\n"), VARIANT(hdr,1,"hdr\n")
+    VARIANT(film,1,"film\n"), VARIANT(newfilm,1,"film\n"), VARIANT(hdr,1,"hdr\n"),
+    VARIANT(gammafilm,1,"film\n"), VARIANT(gammahdr,1,"hdr\n")
 };
 static uint32_t *graphics(const uint32_t *input,const Variant *v){
     const uint32_t *delta=v->delta,*slots=v->slots;

@@ -23,6 +23,7 @@ var known = map[string]string{
 	"f24cdf62c84fbc3827714d89ab7eeebd86d2aa0cad51db55688e657ff0737508": "1.1.3",
 	"1e62308979699cadb56e73f11695167fb2f7d279d48cd50bf8129e58a5caff79": "1.3.0",
 	"f988cc7418d2dc3e31e62529c181e43bc33722a458eff3ef77f39cf581e86f59": "1.3.1",
+	"a4bba02aa92494262244e250d40b4531f79ad9a002aab0a9a877b08abe01d375": "1.3.2",
 }
 
 func win64(path string) bool {
@@ -49,7 +50,7 @@ func version(game string) (string, error) {
 	}
 	v := known[fmt.Sprintf("%x", h.Sum(nil))]
 	if v == "" {
-		return "Unknown", errors.New("Select the original Windows x64 K2XPC.exe from 1.1.0, 1.1.2, 1.1.3, 1.3.0 or 1.3.1.")
+		return "Unknown", errors.New("Select the original Windows x64 K2XPC.exe from 1.1.0, 1.1.2, 1.1.3, 1.3.0, 1.3.1 or 1.3.2.")
 	}
 	if !win64(sourceModule(game)) {
 		return v, errors.New("Start K2XPC once to finish setting up the game. Then choose Check again.")
@@ -107,7 +108,7 @@ func environment(dir string, fallback bool) []string {
 		if strings.HasPrefix(k, "K2G_") || k == "KZ_GAME_MODULE" || k == "KZ_SDK_ROOT" {
 			continue
 		}
-		if dir != "" && (k == path || slices.Contains([]string{"VK_INSTANCE_LAYERS", "KZ_NO_UPDATE", "KZ_FPS", "KZ_POST_CHECK", "KZ_POST_HD", "KZ_SET_LIVE", "KZ_SATURATION"}, k)) {
+		if dir != "" && (k == path || slices.Contains([]string{"VK_INSTANCE_LAYERS", "KZ_NO_UPDATE", "KZ_FPS", "KZ_POST_CHECK", "KZ_POST_HD", "KZ_SET_LIVE", "KZ_SATURATION", "KZ_GAMMA"}, k)) {
 			continue
 		}
 		env = append(env, kv)

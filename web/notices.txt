@@ -1,4 +1,4 @@
-K2 Grit Lite 1.8.0 | Third-party software
+K2 Grit Lite 1.8.1 | Third-party software
 
 Go runtime and standard library
 

@@ -35,7 +35,7 @@ func TestOfflineGate(t *testing.T) {
 }
 func TestV4ForwardingOnly(t *testing.T) {
 	s := work(t)
-	s.ver = "1.3.1"
+	s.ver = "1.3.2"
 	s.work = defaults()
 	s.work.Current = Profile{}
 	s.work.FxOnly = true

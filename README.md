@@ -1,6 +1,6 @@
 # K2 Grit Lite
 
-**1.8.0 · Windows 10 and 11 x64 · K2XPC 1.3.0 and 1.3.1 (legacy 1.1.0, 1.1.2, 1.1.3)**
+**1.8.1 · Windows 10 and 11 x64 · K2XPC 1.3.0, 1.3.1 and 1.3.2 (legacy 1.1.0, 1.1.2, 1.1.3)**
 
 K2 Grit Lite is an independent, unofficial experimental visual tuning utility for [K2XPC](https://github.com/dodoflump/K2XPC). Adjust motion blur, grain, lighting and camera height. Tune aiming blur with your phone while the game stays on screen.
 
@@ -16,8 +16,8 @@ The player download contains **one file, K2Grit.exe**. It runs offline. No Pytho
 
 ## Start playing
 
-1. Make sure a supported **K2XPC** release already runs with your own game files. Complete its initial game setup first. **With 1.3.x, update K2XPC and run BUILD GAME CODE in the original launcher once before using Lite.** Turn off ONLINE for modded sessions; use Original for online play. Lite uses that installation and its existing Vulkan driver.
-2. Close the game and any older Lite panel. Extract **K2GritLite-1.8.0-Win64.zip** to any local folder. Double-click **K2Grit.exe** as a normal user.
+1. Make sure a supported **K2XPC** release already runs with your own game files. Complete its initial game setup first. **When upgrading from older builds to 1.3.x, run BUILD GAME CODE in the original launcher once before using Lite.** An existing working 1.3.1 game-code build can be reused with 1.3.2. Turn off ONLINE for modded sessions; use Original for online play. Lite uses that installation and its existing Vulkan driver.
+2. Close the game and any older Lite panel. Extract **K2GritLite-1.8.1-Win64.zip** to any local folder. Double-click **K2Grit.exe** as a normal user.
 3. If prompted, use **Status → Browse** to select **K2XPC.exe**. Lite also looks beside its own executable and remembers the last selection.
 4. Choose a preset and press **Play**. For adjustable aiming blur, enable optics and aiming blur in **Optics**, then try **ADS blur radius** at 145%. New installations start with automatic effects disabled.
 5. The next time you play, launch the panel again or use a Windows shortcut to `K2Grit.exe --play` for your saved profile. Add `--choose` instead to open the game picker on startup.
@@ -74,7 +74,7 @@ With a nonzero lift or automatic effects enabled, Lite uses the K2XPC game modul
 
 See [build and test instructions](BUILD.md), [release notes](CHANGELOG.md) and [third-party notices](web/notices.txt). The GitHub workflow builds a single Windows executable and runs platform tests. It does not publish releases.
 
-The repository contains no game data, K2XPC executable or player-generated code. The dashboard screenshot illustrates the interface using a simulated session. The 1.3.0 and 1.3.1 Win64 executables have the same four original shader blocks as 1.1.2, verified byte-for-byte; the Vulkan layer is unchanged. The runtime adapter was rebuilt for ABI 4. Actual gameplay, driver compatibility, camera alignment and physical phone connectivity still need testing on Windows. See [compatibility notes](docs/compatibility-1.8.md).
+The repository contains no game data, K2XPC executable or player-generated code. The dashboard screenshot illustrates the interface using a simulated session. The 1.3.2 Win64 release has unchanged original and HD compute post-processing shaders, but new gamma-aware SDR/HDR display shaders. Lite 1.8.1 includes both new variants while preserving the previous six shader variants and ABI 4 adapter. Software Vulkan rendering verified non-neutral gamma, alpha and HDR page behavior; the new gamma and HDR fixes are preserved. Actual gameplay, driver compatibility, camera alignment and physical phone connectivity still need testing on Windows. See [1.8.1 compatibility notes](docs/compatibility-1.8.1.md) and [1.8.0 notes](docs/compatibility-1.8.md).
 
 
 ## Acknowledgements

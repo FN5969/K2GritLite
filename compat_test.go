@@ -47,11 +47,11 @@ func TestNativePayload(t *testing.T) {
 }
 
 // Optional release check. Supply the official 1.1.2 executable as a
-// reference and any of 1.1.3, 1.3.0 and 1.3.1 to check. No code is executed.
+// reference and any of 1.1.3, 1.3.0, 1.3.1 or 1.3.2 to check. No code is executed.
 func TestReleaseShaders(t *testing.T) {
 	a := os.Getenv("K2XPC_112")
 	if a == "" {
-		t.Skip("Set K2XPC_112 and one or more K2XPC_113/130/131 paths.")
+		t.Skip("Set K2XPC_112 and one or more K2XPC_113/130/131/132 paths.")
 	}
 	old, e := os.ReadFile(a)
 	must(t, e)
@@ -60,7 +60,7 @@ func TestReleaseShaders(t *testing.T) {
 	}
 	layer, e := files.ReadFile("payload/K2GritLayer.dll")
 	must(t, e)
-	for _, v := range []struct{ env, version string }{{"K2XPC_113", "1.1.3"}, {"K2XPC_130", "1.3.0"}, {"K2XPC_131", "1.3.1"}} {
+	for _, v := range []struct{ env, version string }{{"K2XPC_113", "1.1.3"}, {"K2XPC_130", "1.3.0"}, {"K2XPC_131", "1.3.1"}, {"K2XPC_132", "1.3.2"}} {
 		path := os.Getenv(v.env)
 		if path == "" {
 			continue
@@ -87,7 +87,11 @@ func TestReleaseShaders(t *testing.T) {
 					t.Fatal("missing host import", cb)
 				}
 			}
-			for _, part := range [][2]int{{0x3a5f10, 62112}, {0x3bf7f0, 29040}, {0x3bbcc0, 2324}, {0x3bc5e0, 4368}} {
+			parts := [][2]int{{0x3a5f10, 62112}, {0x3bf7f0, 29040}, {0x3bbcc0, 2324}, {0x3bc5e0, 4368}}
+			if v.version == "1.3.2" {
+				parts = parts[:2]
+			}
+			for _, part := range parts {
 				block := old[part[0] : part[0]+part[1]]
 				if bytes.Count(cur, block) != 1 {
 					t.Fatalf("Changed shader at %x", part[0])
@@ -100,6 +104,22 @@ func TestReleaseShaders(t *testing.T) {
 					t.Fatalf("Unknown shader at %x", part[0])
 				}
 				t.Logf("shader %d bytes, file offset 0x%x, fingerprint %016x", part[1], bytes.Index(cur, block), h)
+			}
+			if v.version == "1.3.2" {
+				for _, p := range []struct {
+					off, n int
+					hash   uint64
+				}{{0x7300c0, 2500, 0xee20a108bafcd9ec}, {0x730a90, 4560, 0xac79c1e0055382e8}} {
+					block := cur[p.off : p.off+p.n]
+					var h uint64 = 14695981039346656037
+					for i := 0; i < len(block); i += 4 {
+						h = (h ^ uint64(binary.LittleEndian.Uint32(block[i:]))) * 1099511628211
+					}
+					if h != p.hash || bytes.Count(cur, block) != 1 || !bytes.Contains(layer, binary.LittleEndian.AppendUint64(nil, h)) {
+						t.Fatal("unrecognized new gamma shader", p.off)
+					}
+					t.Logf("gamma display shader %d bytes, file offset 0x%x, fingerprint %016x", p.n, p.off, h)
+				}
 			}
 		})
 	}
